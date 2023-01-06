@@ -1,1 +1,61 @@
-t
+# Gameplay
+## Connection Response
+Packet ID: 0x01  
+| Field | Type | Notes |
+| --- | --- | --- |
+| Data Size | Int | The number of bytes contained in the data field. |
+| Data | JSON | The JSON containing necessary information about the initial connection. |
+  
+Data Format:
+```json
+{
+  "name": "Server Name",
+  "blocks": [],
+  "players": []
+}
+```
+`blocks` is the array of the block namespaces that are on the server (in string form). The namespace's position in the array signifies its int16 id that will be used by other packets.  
+`players`: The JSON object of connected players. Players that connect to the server after this packet is sent will be received through the Player Connect Packet.  
+  
+Player JSON Format:
+```json
+{
+  "username": "",
+  "uuid": "",
+  "x": 0.00,
+  "y": 0.00,
+  "z": 0.00
+}
+```
+
+## Player Connect
+Packet ID: 0x02 
+| Field | Type | Notes |
+| --- | --- | --- |
+| Username | String (25) | The username of the player that connected to the server. |
+| UUID | UUID | The UUID of the player. |
+| X | Double | X position. |
+| Y | Double | Y position. |
+| Z | Double | Z position. |
+
+## Player Position Update
+Packet ID: 0x03  
+| Field | Type | Notes |
+| --- | --- | --- |
+| UUID | UUID | The UUID of the player that moved. |
+| X | Double | X position. |
+| Y | Double | Y position. |
+| Z | Double | Z position. |
+
+## Player Disconnect
+Packet ID: 0x04  
+| Field | Type | Notes |
+| --- | --- | --- |
+| UUID | UUID | The UUID of the player that disconnected. |
+
+## Disconnect
+Packet ID: 0x05  
+| Field | Type | Notes |
+| --- | --- | --- |
+| Reason Length | UInt16 | The length of the reason string. |
+| Reason | String | The reason for the sever disconnecting the client. |
