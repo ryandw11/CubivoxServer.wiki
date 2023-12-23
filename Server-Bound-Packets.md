@@ -17,3 +17,20 @@ Packet ID: 0x02
 | x | Double | X position |
 | y | Double | y position |
 | z | Double | z position |
+
+## Break Block
+Packet ID: 0x03  
+| Field | Type | Notes |
+| --- | --- | --- |
+| x | Int | Block X position |
+| y | Int | Block y position |
+| z | Int | Block z position |
+
+## Place Block
+Packet ID: 0x04  
+| Field | Type | Notes |
+| --- | --- | --- |
+| type | Short | Block Type |
+| x | Int | Block X position |
+| y | Int | Block y position |
+| z | Int | Block z position |
