@@ -59,3 +59,20 @@ Packet ID: 0x05
 | --- | --- | --- |
 | Reason Length | UInt16 | The length of the reason string. |
 | Reason | String | The reason for the sever disconnecting the client. |
+
+## Break Voxel
+Packet ID: 0x06  
+| Field | Type | Notes |
+| --- | --- | --- |
+| x | Int | Block X position |
+| y | Int | Block y position |
+| z | Int | Block z position |
+
+## Place Voxel
+Packet ID: 0x07  
+| Field | Type | Notes |
+| --- | --- | --- |
+| type | Short | Block Type |
+| x | Int | Block X position |
+| y | Int | Block y position |
+| z | Int | Block z position |
