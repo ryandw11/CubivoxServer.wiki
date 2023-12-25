@@ -76,3 +76,14 @@ Packet ID: 0x07
 | x | Int | Block X position |
 | y | Int | Block y position |
 | z | Int | Block z position |
+
+## Load Chunk
+Packet ID: 0x08  
+| Field | Type | Notes |
+| --- | --- | --- |
+| x | Int | Chunk x position |
+| y | Int | Chunk y position |
+| z | Int | Chunk z position |
+| Voxel Map Size | Short | Number of voxel types in the voxel chunk. |
+| Voxel Map | Short[] | Maps the local chunk voxel id to the global id. The position of the short in the array denotes its local id. |
+| Voxel List | Byte[] | Contiguous array of bytes with each byte representing a voxel. Chunks are 16 * 16 * 16 in size. |
