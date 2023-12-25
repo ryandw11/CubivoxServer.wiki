@@ -86,4 +86,5 @@ Packet ID: 0x08
 | z | Int | Chunk z position |
 | Voxel Map Size | Short | Number of voxel types in the voxel chunk. |
 | Voxel Map | Short[] | Maps the local chunk voxel id to the global id. The position of the short in the array denotes its local id. |
-| Voxel List | Byte[] | Contiguous array of bytes with each byte representing a voxel. Chunks are 16 * 16 * 16 in size. |
+| Compressed Voxel List Size | Int | The size of the compressed voxel list. (Decompressed size is always 4096).|
+| Voxel List | Byte[] | A compressed, contiguous array of bytes with each byte representing a voxel. |
