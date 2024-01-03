@@ -88,3 +88,21 @@ Packet ID: 0x08
 | Voxel Map | Short[] | Maps the local chunk voxel id to the global id. The position of the short in the array denotes its local id. |
 | Compressed Voxel List Size | Int | The size of the compressed voxel list. (Decompressed size is always 4096).|
 | Voxel List | Byte[] | A compressed, contiguous array of bytes with each byte representing a voxel. |
+
+## Chat Message
+Packet ID: 0x09
+| Field | Type | Notes |
+| --- | --- | --- |
+| Type | Byte | The type of message. |
+### System Message (0x0)
+| Field | Type | Notes |
+| --- | --- | --- |
+| Message Length | Short | The length of the message. |
+| Message | String | The message to display. |
+### Player Message (0x1)
+| Field | Type | Notes |
+| --- | --- | --- |
+| Display Name Length | byte | The length of the display name. |
+| Display Name | String | The name to display. |
+| Message Length | Short | The length of the message. |
+| Message | String | The message to display. |
