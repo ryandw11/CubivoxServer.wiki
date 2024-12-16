@@ -34,3 +34,12 @@ Packet ID: 0x04
 | x | Int | Block X position |
 | y | Int | Block y position |
 | z | Int | Block z position |
+
+## Server Transport Packet
+Packet ID: 0x05  
+| Field | Type | Notes |
+| --- | --- | --- |
+| keyLength | Short | The length of the controller key. |
+| controllerKey | String | The controller key of the transport in string format. |
+| dataSize | Int | The size of the data being transported (limited to 1MB) |
+| data | TransportFormat | The data in the transport format. |
